@@ -4,5 +4,5 @@
 [VideoPlayerWiki]: https://github.com/Yuye584312311/IMusic/wiki/VideoPlayerWiki "video wiki"
 有关视频播放器WIKI请转至：[VideoPlayerWiki]
 
-[HistoryVersion]: https://github.com/Yuye584312311/IMusic/wiki/VideoPlayerWiki "HistoryVersion"
-历史版本：[HistoryVersion]
+[历史版本]: https://github.com/Yuye584312311/IMusic/wiki/HistoryVersion "HistoryVersion"
+查看历史版本：[历史版本]
