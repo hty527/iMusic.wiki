@@ -33,6 +33,8 @@
             .setPlayerActivityName(MusicPlayerActivity.class.getCanonicalName())
             //设置锁屏界面，如果禁用，不需要设置或者设置为null
             .setLockActivityName(MusicLockActivity.class.getCanonicalName())
+            //设置主界面路径，在APP退出后点击通知栏用到
+            .setMainctivityName(MainActivity.class.getCanonicalName())
             //监听播放状态
             .setPlayInfoListener(new MusicPlayerInfoListener() {
                 @Override
@@ -209,7 +211,7 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
 自定义解析器需继承MusicLrcRowParser类，重写内部两个重要的方法实现自己的逻辑即可。
 ```
     默认歌词解析器支持歌词结构示例：
-    
+
     [ti:只要平凡]
     [ar:张杰&张碧晨]
     [00:03.18]作词：未知
@@ -220,7 +222,7 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
     [00:26][00:26]歌词内容5xxx
 
     //歌词控件自定义属性：
-    
+
     <declare-styleable name="MusicLrcView">
         <!--当歌词为空的提示-->
         <attr name="musicLrcEmptyTips" format="string"></attr>
@@ -635,14 +637,22 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
 
     /**
      * 设置播放器界面
-     * @param className Activity绝对路径
+     * @param className 绝对路径，跳转入参Key：MusicConstants.KEY_MUSIC_ID,LongExtra类型
+     * @return MusicPlayerManager
      */
-    void setPlayerActivityName(String className);
+    MusicPlayerManager setPlayerActivityName(String className);
 
     /**
      * 设置锁屏界面
      * @param className Activity绝对路径
+     * @return MusicPlayerManager
      */
-    void setLockActivityName(String className);
+    MusicPlayerManager setLockActivityName(String className);
 
+    /**
+     * 设置主界面Class
+     * @param className 绝对路径
+     * @return MusicPlayerManager
+     */
+    MusicPlayerManager setMainctivityName(String className);
 ```
