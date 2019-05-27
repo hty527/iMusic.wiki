@@ -25,7 +25,7 @@
 
     //音乐播放器初始化
     MusicPlayerManager.getInstance()
-            //内部SP存储初始化
+            //内部SP存储初始化，储存用户对播放器设置
             .init(getApplicationContext())
             //应用播放器配置
             .setMusicPlayerConfig(config)
