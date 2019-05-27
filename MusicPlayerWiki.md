@@ -3,7 +3,7 @@
 ![MusicPlayerFrame](https://github.com/Yuye584312311/iMusic/blob/master/Doc/screenshot/music_player.png)
 
 ### 一、APP后台防杀死和更多权限
-设置MusicPlayerManager.getInstance().setLockForeground(true)即可实现APP后台防杀死。
+设置MusicPlayerManager.getInstance().setLockForeground(true)即可实现APP后台防杀死。默认开启状态，高版本需授予通知栏权限
 ```
     <!--更多权限，若开启垃圾桶回收播放器、悬浮窗口播放、常驻内存、状态栏控制、锁屏播放控制、耳机监控 等功能，请开启已下权限-->
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -16,8 +16,6 @@
 ```
     //音乐播放器配置
     MusicPlayerConfig config=MusicPlayerConfig.Build()
-            //常驻进程开关
-            .setLockForeground(true)
             //设置用户未更改定时关闭模式时 默认的闹钟定时关闭模式，内部默认为MusicConstants.MUSIC_ALARM_MODEL_0
             .setDefaultAlarmModel(MusicConstants.MUSIC_ALARM_MODEL_0)
             //设置用户未更改播放模式时 默认的循环模式，内部默认为MusicConstants.MUSIC_MODEL_LOOP
@@ -29,6 +27,8 @@
             .init(getApplicationContext())
             //应用播放器配置
             .setMusicPlayerConfig(config)
+            //常驻进程开关，默认开启
+            .setLockForeground(true)
             //设置点击通知栏跳转的播放器界面,需开启常驻进程
             .setPlayerActivityName(MusicPlayerActivity.class.getCanonicalName())
             //设置锁屏界面，如果禁用，不需要设置或者设置为null
@@ -72,7 +72,7 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
 播放器内部实现了一套通知栏交互控制器，如需自定义需在开始播放前先关闭播放器内部通知栏(常驻进程)功能，在适合的时机开始常驻进程并传入自己实现的Notification
 ##### 3.1 关闭常驻进程
 ```
-    //关闭内部常驻进程功能(通知栏)，内部常驻进程默认是关闭的
+    //关闭内部常驻进程功能(通知栏)，内部常驻进程默认是开启的
     MusicPlayerManager.getInstance().setLockForeground(false)
 ```
 ##### 3.2 启动常驻进程
@@ -274,12 +274,6 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
     public void unInitialize(Activity context,boolean destroy);
 
     /**
-     * 设定播放器配置
-     * @param musicPlayerConfig
-     */
-    public void setMusicPlayerConfig(MusicPlayerConfig musicPlayerConfig);
-
-    /**
      * 设置默认的闹钟模式
      * @param alarmModel
      * @return 已设置的闹钟模式
@@ -294,10 +288,42 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
     public MusicPlayerManager setDefaultPlayModel(int playModel);
 
     /**
-     * 是否开启前台进程
-     * @param enable true:开启
+     * 设定播放器配置
+     * @param musicPlayerConfig
      */
+    public MusicPlayerManager setMusicPlayerConfig(MusicPlayerConfig musicPlayerConfig);
+
+    /**
+     * 是否开启前台进程
+     * @param enable true：开启前台进程（通知栏）
+     * @return MusicPlayerManager
+     */
+    @Override
     public MusicPlayerManager setLockForeground(boolean enable);
+
+    /**
+     * 指定点击通知栏后打开的Activity对象绝对路径
+     * @param className 绝对路径，跳转入参Key：MusicConstants.KEY_MUSIC_ID,LongExtra类型
+     * @return MusicPlayerManager
+     */
+    @Override
+    public MusicPlayerManager setPlayerActivityName(String className);
+
+    /**
+     * 设置锁屏Activity绝对路径
+     * @param activityClassName activity绝对路径
+     * @return MusicPlayerManager
+     */
+    @Override
+    public MusicPlayerManager setLockActivityName(String activityClassName);
+
+    /**
+     * 设置主界面Class
+     * @param className 绝对路径
+     * @return MusicPlayerManager
+     */
+    @Override
+    public MusicPlayerManager setMainctivityName(String className);
 
     /**
      * 开始播放新的音频队列，播放器会替换全新音乐列表
@@ -634,25 +660,4 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
      * 创建一个窗口播放器
      */
     public void createWindowJukebox();
-
-    /**
-     * 设置播放器界面
-     * @param className 绝对路径，跳转入参Key：MusicConstants.KEY_MUSIC_ID,LongExtra类型
-     * @return MusicPlayerManager
-     */
-    MusicPlayerManager setPlayerActivityName(String className);
-
-    /**
-     * 设置锁屏界面
-     * @param className Activity绝对路径
-     * @return MusicPlayerManager
-     */
-    MusicPlayerManager setLockActivityName(String className);
-
-    /**
-     * 设置主界面Class
-     * @param className 绝对路径
-     * @return MusicPlayerManager
-     */
-    MusicPlayerManager setMainctivityName(String className);
 ```
