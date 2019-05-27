@@ -18,9 +18,9 @@
     MusicPlayerConfig config=MusicPlayerConfig.Build()
             //常驻进程开关
             .setLockForeground(true)
-            //设置默认的闹钟定时关闭模式，优先取用户设置
+            //设置用户未更改定时关闭模式时 默认的闹钟定时关闭模式，内部默认为MusicConstants.MUSIC_ALARM_MODEL_0
             .setDefaultAlarmModel(MusicConstants.MUSIC_ALARM_MODEL_0)
-            //设置默认的循环模式，优先取用户设置
+            //设置用户未更改播放模式时 默认的循环模式，内部默认为MusicConstants.MUSIC_MODEL_LOOP
             .setDefaultPlayModel(MusicConstants.MUSIC_MODEL_LOOP);
 
     //音乐播放器初始化
