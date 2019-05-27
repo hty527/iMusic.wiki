@@ -75,7 +75,7 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
     //关闭内部常驻进程功能(通知栏)，内部常驻进程默认是开启的
     MusicPlayerManager.getInstance().setLockForeground(false)
 ```
-##### 3.2 启动常驻进程
+##### 3.2 启动常驻进程(内部默认启动)
 ```
     //比如在开始播放后启动常驻进程，传入自己实现的Notification
     MusicPlayerManager.getInstance().startServiceForeground(Notification notification);
