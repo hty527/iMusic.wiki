@@ -209,6 +209,7 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
 自定义解析器需继承MusicLrcRowParser类，重写内部两个重要的方法实现自己的逻辑即可。
 ```
     默认歌词解析器支持歌词结构示例：
+    
     [ti:只要平凡]
     [ar:张杰&张碧晨]
     [00:03.18]作词：未知
@@ -219,6 +220,7 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
     [00:26][00:26]歌词内容5xxx
 
     //歌词控件自定义属性：
+    
     <declare-styleable name="MusicLrcView">
         <!--当歌词为空的提示-->
         <attr name="musicLrcEmptyTips" format="string"></attr>
@@ -252,9 +254,9 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
     /**
      * Activity初始化音乐服务组件，Activity中初始化后调用
      * @param context Activity上下文
-     * @param callBack 初始化成功回调，如果不为空，将尝试还原悬浮窗口
+     * @param callBack 初始化成功回调，可用于处理重开APP是否及时回显播放状态
      */
-    public void initialize(Context context,IInitializeCallBack callBack);
+    public void initialize(Context context,MusicInitializeCallBack callBack);
 
     /**
      * APP销毁时同步注销
