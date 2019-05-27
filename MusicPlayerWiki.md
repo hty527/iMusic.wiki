@@ -145,21 +145,45 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
             Logger.d(TAG,"onReceive:action:"+action);
-            //前台进程-通知栏根点击事件
+            //前台进程-通知栏根点击事件，注意：需在播放前开启setLockForeground，并配合setPlayerActivityName和setMainctivityName使用
             if(action.equals(MusicConstants.MUSIC_INTENT_ACTION_ROOT_VIEW)){
-                if(intent.getLongExtra(MusicConstants.MUSIC_KEY_MEDIA_ID,0)>0){
-                    //这里也可直接使用常规的打开Activity姿势
-                    if(!TextUtils.isEmpty(MusicPlayerManager.getInstance().getMusicPlayerActivityClassName())){
-                        Intent startIntent=new Intent();
-                        startIntent.setClassName(getPackageName(),MusicPlayerManager.getInstance().getMusicPlayerActivityClassName());
-                        startIntent.putExtra(MusicConstants.KEY_MUSIC_ID, intent.getLongExtra(MusicConstants.MUSIC_KEY_MEDIA_ID,0));
-                        //如果播放器组件未启用，创建新的实例
-                        //如果播放器组件已启用且在栈顶，复用播放器不传递任何意图
-                        //反之则清除播放器之上的所有栈，让播放器组件显示在最顶层
-                        startIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                        startIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                        startIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        context.startActivity(startIntent);
+                long audioID = intent.getLongExtra(MusicConstants.MUSIC_KEY_MEDIA_ID, 0);
+                if(audioID>0){
+                    if(!TextUtils.isEmpty(mPlayerActivityClass)){
+
+                        //请注意，这里如果APP处于非活跃状态，默认是打开你清单文件的LAUNCHER Activity，
+                        // 并入参audioid,Long类型：MusicConstants.KEY_MUSIC_ID。分两种场景处理
+
+                        //1：如果你的APP正在运行并且播放器界面正在显示关心onNewIntent（），
+                        // 如果APP正在再运行但播放器界面未打开，关心onCreate()。最终从intent取出MusicConstants.KEY_MUSIC_ID。
+
+                        //2：如果你的APP被关闭了，没有Activity在栈中，关心你的LAUNCHER Activity 的 onCreate()
+                        // 并获取intent,从intent取出MusicConstants.KEY_MUSIC_ID。自行处理跳转至播放器界面
+                        boolean appRunning = MusicUtils.getInstance().isAppRunning(getApplicationContext(), getApplicationContext().getPackageName());
+                        Logger.d(TAG,"onReceive-->appRunning:"+appRunning);
+                        if(appRunning){
+                            //MAIN
+                            Intent mainIntent = new Intent();
+                            mainIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                            mainIntent.setClassName(getPackageName(),mMainActivityClass);
+                            //Player Activity
+                            Intent startIntent=new Intent();
+                            startIntent.setClassName(getPackageName(),mPlayerActivityClass);
+                            startIntent.putExtra(MusicConstants.KEY_MUSIC_ID, audioID);
+                            //如果播放器组件未启用，创建新的实例
+                            //如果播放器组件已启用且在栈顶，复用播放器不传递任何意图
+                            //反之则清除播放器之上的所有栈，让播放器组件显示在最顶层
+                            startIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                            startIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                            startIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            Intent[] intents = new Intent[]{mainIntent,startIntent};
+                            getApplicationContext().startActivities(intents);
+                        }else{
+                            Intent launchIntent = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+                            launchIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                            launchIntent.putExtra(MusicConstants.KEY_MUSIC_ID, audioID);
+                            context.startActivity(launchIntent);
+                        }
                     }
                 }
             //前台进程-上一首
