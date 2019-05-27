@@ -29,7 +29,7 @@
             .init(getApplicationContext())
             //应用播放器配置
             .setMusicPlayerConfig(config)
-            //设置点击通知栏跳转的播放器界面,需开启常驻进程开关
+            //设置点击通知栏跳转的播放器界面,需开启常驻进程
             .setPlayerActivityName(MusicPlayerActivity.class.getCanonicalName())
             //设置锁屏界面，如果禁用，不需要设置或者设置为null
             .setLockActivityName(MusicLockActivity.class.getCanonicalName())
@@ -41,12 +41,12 @@
                     SqlLiteCacheManager.getInstance().insertHistroyAudio(musicInfo);
                 }
             })
-            //重载方法，初始化音频媒体服务,成功之后如果系统还在播放音乐，则创建一个悬浮窗承载播放器
+            //重载方法，初始化音频媒体服务
             .initialize(MainActivity.this, new MusicInitializeCallBack() {
 
                 @Override
                 public void onFinish() {
-                    //如果系统正在播放音乐
+                    //APP打开，检测到有播放任务在进行，则创建一个悬浮窗口播放器承载播放器
                     if(null!=MusicPlayerManager.getInstance().getCurrentPlayerMusic()){
                         MusicPlayerManager.getInstance().createWindowJukebox();
                     }
@@ -217,7 +217,7 @@ iMusic实现了一套示例的锁屏播放界面交互，Activity是MusicLockAct
     [00:26]歌词内容3xxx
     [00:26]歌词内容4xxx
     [00:26][00:26]歌词内容5xxx
-    
+
     //歌词控件自定义属性：
     <declare-styleable name="MusicLrcView">
         <!--当歌词为空的提示-->
