@@ -2,10 +2,9 @@
 * 有关MusicPlayer全部API文档，请阅读[MusicPlayerAPI]<br/>
 ![MusicPlayerFrame](https://github.com/Yuye584312311/iMusic/blob/master/Doc/screenshot/music_player.png)
 
-### 一、APP后台防杀死和更多权限
-设置MusicPlayerManager.getInstance().setLockForeground(true)即可实现APP后台防杀死。默认开启状态，高版本需授予通知栏权限
+### 一、iMusic完整功能权限
 ```
-    <!--更多权限，若开启垃圾桶回收播放器、悬浮窗口播放、常驻内存、状态栏控制、锁屏播放控制、耳机监控 等功能，请开启已下权限-->
+    <!--若开启垃圾桶回收播放器、悬浮窗口播放、常驻内存、状态栏控制、锁屏播放控制、耳机监控 等功能，请开启已下权限-->
     <uses-permission android:name="android.permission.VIBRATE" />
     <protected-broadcast android:name="android.intent.action.MEDIA_MOUNTED" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
@@ -190,9 +189,9 @@
     //调用此代码继续尝试播放。
     MusicPlayerManager.getInstance().continuePlay(String sourcePath);
 ```
-### 七、后台播放避免被系统杀死
+### 七、常驻进程播放
 ```
-    在开始播放前，初始化设置时设置MusicPlayerManager.getInstance().setLockForeground(true);为true即可。
+    在开始播放前，初始化设置时设置MusicPlayerManager.getInstance().setLockForeground(true);为true即可。前提是没有禁用内部通知功能。和用户没有禁用软件通知功能。
 ```
 ### 八、播放器歌词
     内部封装了播放器歌词显示及交互控件MusicLrcView，支持常规属性设置，内部提供了默认的本地、网络歌词解析器，当然你也可以完全自定义你自己的歌词解析器。
