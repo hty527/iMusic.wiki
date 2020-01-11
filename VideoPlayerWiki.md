@@ -1,6 +1,6 @@
 [VideoPlayerAPI]: https://yuye584312311.github.io/pages.github.io/JavaDoc/video-player-lib/javadoc/index.html "VideoPlayerAPI"
 * 有关VideoPlayer全部API文档，请阅读[VideoPlayerAPI]<br/>
-![VideoPlayerFrame](https://github.com/Yuye584312311/iMusic/blob/master/Doc/screenshot/videp_player.png)
+![VideoPlayerFrame](http://hty_yuye.gitee.io/openfile/imusic/screenshot/videp_player.png)
 
 ### 一、播放器框架定义的名词概念释义
 
