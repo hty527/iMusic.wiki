@@ -1,6 +1,6 @@
 [MusicPlayerAPI]: https://yuye584312311.github.io/pages.github.io/JavaDoc/music-player-lib/javadoc/index.html "MusicPlayerAPI"
 * 有关MusicPlayer全部API文档，请阅读[MusicPlayerAPI]<br/>
-![MusicPlayerFrame](https://github.com/Yuye584312311/iMusic/blob/master/Doc/screenshot/music_player.png)
+![MusicPlayerFrame](http://hty_yuye.gitee.io/openfile/imusic/screenshot/music_player.png)
 
 ### 一、iMusic完整功能权限
 ```
